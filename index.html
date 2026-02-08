@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developmental Psychology - Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+    body {
+        font-family: 'Source Sans 3', sans-serif;
+        background: linear-gradient(135deg, #8b7355 0%, #a0826d 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .quiz-container {
+        width: 100%;
+        max-width: 900px;
+        background: #faf8f5;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 50px 60px;
+        animation: slideIn 0.6s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .quiz-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .quiz-header h1 {
+        font-family: 'Lora', serif;
+        color: #6b4423;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        border-bottom: 4px solid #8b7355;
+        padding-bottom: 15px;
+    }
+    
+    .quiz-header p {
+        color: #8b7355;
+        font-size: 1.1em;
+        margin-top: 15px;
+    }
+    
+    .question-container {
+        display: none;
+    }
+    
+    .question-container.active {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .question-number {
+        background: #8b7355;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        display: inline-block;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 0.95em;
+    }
+    
+    .question-text {
+        font-size: 1.3em;
+        color: #6b4423;
+        font-weight: 600;
+        margin-bottom: 30px;
+        line-height: 1.6;
+        padding: 25px;
+        background: #f5f0e8;
+        border-left: 6px solid #8b7355;
+        border-radius: 10px;
+    }
+    
+    .options-container {
+        margin: 30px 0;
+    }
+    
+    .option {
+        background: white;
+        padding: 18px 25px;
+        margin: 15px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 3px solid #e0d5c7;
+        font-size: 1.1em;
+        position: relative;
+    }
+    
+    .option:hover {
+        background: #f5f0e8;
+        border-color: #8b7355;
+        transform: translateX(10px);
+    }
+    
+    .option.selected {
+        background: #fff9e6;
+        border-color: #d4a574;
+        border-width: 3px;
+    }
+    
+    .option.correct {
+        background: #e8f4ea;
+        border-color: #5a9367;
+        border-width: 3px;
+    }
+    
+    .option.incorrect {
+        background: #ffe8e8;
+        border-color: #d9534f;
+        border-width: 3px;
+    }
+    
+    .reveal-answer-btn {
+        background: #8b7355;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(139, 115, 85, 0.3);
+        margin: 20px 0;
+    }
+    
+    .reveal-answer-btn:hover {
+        background: #6b4423;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(107, 68, 35, 0.4);
+    }
+    
+    .reveal-answer-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .answer-explanation {
+        display: none;
+        margin-top: 25px;
+        padding: 25px;
+        background: #e8f4ea;
+        border-left: 6px solid #5a9367;
+        border-radius: 10px;
+        animation: slideDown 0.5s;
+    }
+    
+    .answer-explanation.show {
+        display: block;
+    }
+    
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .answer-explanation .correct-answer-text {
+        font-weight: 700;
+        color: #3d6e47;
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+    
+    .answer-explanation .explanation-text {
+        color: #333;
+        line-height: 1.7;
+        font-size: 1.05em;
+    }
+    
+    .navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #d4c4b0;
+    }
+    
+    .nav-btn {
+        background: #8b7355;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+    }
+    
+    .nav-btn:hover:not(:disabled) {
+        background: #6b4423;
+        transform: scale(1.05);
+    }
+    
+    .nav-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+    
+    .question-counter {
+        color: #8b7355;
+        font-weight: 700;
+        font-size: 1.15em;
+    }
+    
+    .progress-bar {
+        height: 8px;
+        background: #e0d5c7;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #8b7355 0%, #a0826d 100%);
+        transition: width 0.4s ease;
+        border-radius: 10px;
+    }
+    
+    .quiz-complete {
+        display: none;
+        text-align: center;
+        padding: 40px;
+    }
+    
+    .quiz-complete.show {
+        display: block;
+        animation: fadeIn 0.8s;
+    }
+    
+    .quiz-complete h2 {
+        font-family: 'Lora', serif;
+        color: #6b4423;
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+    
+    .score-display {
+        font-size: 3em;
+        color: #8b7355;
+        font-weight: 700;
+        margin: 30px 0;
+    }
+    
+    .restart-btn {
+        background: #8b7355;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 10px;
+        font-size: 1.2em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        margin: 20px 10px;
+    }
+    
+    .restart-btn:hover {
+        background: #6b4423;
+        transform: scale(1.05);
+    }
+    
+    .home-btn {
+        background: #5a9367;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 10px;
+        font-size: 1.2em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        margin: 20px 10px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .home-btn:hover {
+        background: #3d6e47;
+        transform: scale(1.05);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1>🧠 Developmental Psychology Quiz</h1>
+            <p>Test your knowledge with 15 questions covering all topics</p>
+        </div>
+
+```
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+    
+    <div id="quizContent">
+        <!-- Questions will be dynamically inserted here -->
+    </div>
+    
+    <div class="quiz-complete" id="quizComplete">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="score-display" id="scoreDisplay">0 / 15</div>
+        <p style="font-size: 1.2em; color: #6b4423; margin: 20px 0;">Great job reviewing the material!</p>
+        <div>
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Retake Quiz</button>
+            <a href="index.html" class="home-btn">📚 Back to Slides</a>
+        </div>
+    </div>
+    
+    <div class="navigation" id="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeQuestion(-1)">← Previous</button>
+        <div class="question-counter" id="questionCounter">1 / 15</div>
+        <button class="nav-btn" id="nextBtn" onclick="changeQuestion(1)">Next →</button>
+    </div>
+</div>
+
+<script>
+    const quizQuestions = [
+        {
+            question: "What is the main focus of developmental psychology?",
+            options: [
+                "Studying only physical growth and height changes in children",
+                "Treating mental health disorders and illnesses in adult populations",
+                "Examining cognitive, emotional, and behavioral changes across the lifespan",
+                "Researching exclusively adolescent behavior patterns and peer relationships"
+            ],
+            correctAnswer: 2,
+            explanation: "Developmental psychology is a comprehensive field that studies ALL types of human development (cognitive, social, emotional, physical) across the ENTIRE lifespan - from infancy to old age. It's not limited to young children or physical changes alone."
+        },
+        {
+            question: "Which best describes a critical period in development?",
+            options: [
+                "A time when learning is easier but remains possible in later years",
+                "A specific window when development must occur or won't happen at all",
+                "Any general time during the childhood years from birth to puberty",
+                "The teenage years when hormonal changes affect brain development"
+            ],
+            correctAnswer: 1,
+            explanation: "Critical periods are specific time windows when certain developments MUST occur, or they won't happen at all. This differs from sensitive periods, which have more flexible boundaries. Language development has critical period elements - if no language exposure occurs early, later language development is severely impaired."
+        },
+        {
+            question: "Harlow's monkey studies demonstrated that:",
+            options: [
+                "Food provision is the primary and most important basis for attachment",
+                "Monkeys are incapable of forming emotional attachments to caregivers",
+                "Complete isolation from other monkeys has no lasting developmental effects",
+                "Contact comfort is more important than food provision for attachment"
+            ],
+            correctAnswer: 3,
+            explanation: "Harlow's experiments showed that baby monkeys preferred the soft, comforting cloth mother over the wire mother that provided food. This definitively proved that attachment is about emotional comfort and security, not just meeting physical needs like hunger."
+        },
+        {
+            question: "According to Shaffer and Emerson, at what age do babies typically show separation and stranger anxiety?",
+            options: [
+                "During 0-6 weeks in the asocial developmental stage",
+                "During 6 weeks to 7 months in the indiscriminate attachment stage",
+                "During 7+ months in the specific attachment stage with primary caregiver",
+                "During 9+ months when multiple attachments are being formed with others"
+            ],
+            correctAnswer: 2,
+            explanation: "The specific attachment stage (7+ months) is when babies show strong preference for their primary caregiver and display both separation anxiety (distress when caregiver leaves) and stranger anxiety (distress around unfamiliar people)."
+        },
+        {
+            question: "In Ainsworth's Strange Situation, a baby who shows little distress when mother leaves and avoids her at reunion demonstrates:",
+            options: [
+                "Secure attachment pattern with healthy exploration and positive reunion responses",
+                "Insecure-avoidant attachment with suppressed attachment behaviors toward caregiver",
+                "Insecure-resistant attachment showing ambivalence toward the primary caregiver",
+                "Disorganized attachment with contradictory and confusing behavior patterns"
+            ],
+            correctAnswer: 1,
+            explanation: "Insecure-avoidant babies show minimal separation distress and actively avoid or ignore the caregiver upon reunion. They've learned the caregiver isn't consistently responsive, so they suppress attachment behaviors and focus on objects/toys instead."
+        },
+        {
+            question: "Bowlby's monotropic theory emphasizes:",
+            options: [
+                "That attachment develops equally to multiple different caregivers simultaneously",
+                "Classical conditioning processes where pleasure becomes associated with caregiver",
+                "Food provision and meeting physical needs as the basis for attachment bonds",
+                "An innate evolutionary drive to form one primary attachment for survival"
+            ],
+            correctAnswer: 3,
+            explanation: "Bowlby proposed that infants have an innate, biological drive to form attachment with one primary caregiver (monotropy) as an evolutionary adaptation for survival. This first relationship forms the template for all future relationships."
+        },
+        {
+            question: "According to Piaget, what is a schema?",
+            options: [
+                "A type of mental disorder affecting cognitive processing and thought patterns",
+                "A mental framework containing our understanding of objects, people, or concepts",
+                "A physical reflex response that infants are born with at birth",
+                "A specific stage of development that all children progress through"
+            ],
+            correctAnswer: 1,
+            explanation: "Schemas are mental frameworks - organized patterns of thought or behavior - that contain our knowledge and understanding. They're the building blocks of knowledge, representing everything from concrete objects (dogs, cars) to abstract concepts (justice, friendship)."
+        },
+        {
+            question: "When a child fits a new experience into existing schemas without changing them, this is called:",
+            options: [
+                "Accommodation - changing schemas to fit new contradictory information",
+                "Equilibration - achieving balance between existing and new knowledge",
+                "Disequilibrium - the uncomfortable feeling when schemas don't match reality",
+                "Assimilation - adding new information to existing mental frameworks"
+            ],
+            correctAnswer: 3,
+            explanation: "Assimilation is adding new information to existing schemas without changing them - fitting new experiences into current understanding. For example, calling a zebra 'a horse with stripes' is assimilation into the existing horse schema."
+        },
+        {
+            question: "At what age does Piaget suggest object permanence typically develops?",
+            options: [
+                "At birth as an innate understanding present from the very beginning",
+                "Around 8 months during the sensorimotor stage of development",
+                "Around 2 years when children enter the pre-operational stage",
+                "Around 7 years when concrete operational thinking begins to emerge"
+            ],
+            correctAnswer: 1,
+            explanation: "Piaget found that object permanence - understanding that objects continue to exist even when out of sight - typically develops around 8 months during the sensorimotor stage. Before this, babies act as if hidden objects have ceased to exist."
+        },
+        {
+            question: "A 5-year-old thinks a tall, thin glass has more juice than a short, wide glass containing the same amount. This demonstrates lack of:",
+            options: [
+                "Object permanence - understanding that hidden objects continue to exist",
+                "Abstract reasoning - the ability to think about hypothetical situations",
+                "Conservation - understanding that quantity remains constant despite appearance",
+                "Secure attachment - emotional bond between infant and primary caregiver"
+            ],
+            correctAnswer: 2,
+            explanation: "This demonstrates lack of conservation - the understanding that quantity remains constant even when appearance changes. Pre-operational children (2-7 years) are fooled by perceptual changes and haven't developed this logical understanding yet."
+        },
+        {
+            question: "The key limitation of concrete operational thinking (7-11 years) is:",
+            options: [
+                "Cannot yet understand that hidden objects continue to exist permanently",
+                "Still shows egocentric thinking and cannot take others' perspectives",
+                "Cannot yet conserve quantity when appearance of objects changes",
+                "Can only reason about physical objects, not abstract ideas or concepts"
+            ],
+            correctAnswer: 3,
+            explanation: "Children in concrete operations can apply logical reasoning ONLY to concrete, tangible objects they can directly perceive. They've overcome earlier limitations but still cannot think systematically about abstract concepts or hypothetical situations."
+        },
+        {
+            question: "Vygotsky's Zone of Proximal Development (ZPD) refers to:",
+            options: [
+                "A physical classroom area designated for collaborative learning activities",
+                "Tasks and skills that a child has already completely mastered independently",
+                "Tasks that are currently impossible for the child to achieve at all",
+                "The gap between what a child can do alone versus with expert help"
+            ],
+            correctAnswer: 3,
+            explanation: "The ZPD is the gap between independent performance and assisted performance - tasks too hard to do alone but achievable with guidance. This represents potential development and is where the most effective learning occurs."
+        },
+        {
+            question: "Scaffolding in education involves:",
+            options: [
+                "Providing decreasing levels of help as the child becomes more competent",
+                "Building physical structures and supports for children in the classroom",
+                "Letting children figure out everything completely alone without any assistance",
+                "Doing all tasks for children so they can observe the correct methods"
+            ],
+            correctAnswer: 0,
+            explanation: "Scaffolding involves providing just enough support to help the child succeed, then gradually removing that support as competence increases. Like temporary supports on a building, you start with maximum assistance and systematically reduce it as the child masters the skill."
+        },
+        {
+            question: "Baillargeon's criticism of Piaget's object permanence research was that:",
+            options: [
+                "Piaget studied the wrong age group and should have focused on older children",
+                "Object permanence doesn't actually exist and is not a real developmental milestone",
+                "Piaget overestimated babies' cognitive abilities and gave them too much credit",
+                "Piaget's tests required motor skills babies lacked, underestimating their understanding"
+            ],
+            correctAnswer: 3,
+            explanation: "Baillargeon argued that Piaget's tests confounded cognitive understanding with motor ability. A baby might understand an object still exists (cognitive) but lack motor coordination to reach for it. Using violation of expectation, she found evidence of object permanence much earlier (5-6 months)."
+        },
+        {
+            question: "In violation of expectation research, when babies look longer at impossible events, this suggests:",
+            options: [
+                "They are confused and have no understanding of physical principles at all",
+                "They cannot actually see the difference between possible and impossible events",
+                "They have expectations about physics and are surprised when those are violated",
+                "They simply prefer looking at colorful events over plain boring ones"
+            ],
+            correctAnswer: 2,
+            explanation: "Extended looking time indicates surprise, and surprise indicates violated expectations. If babies look longer at impossible events (like objects disappearing), it suggests they have core knowledge about physics and are surprised when events violate these principles."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let score = 0;
+    let questionsShuffled = [];
+
+    function shuffleArray(array) {
+        const newArray = [...array];
+        for (let i = newArray.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+        }
+        return newArray;
+    }
+
+    function initializeQuiz() {
+        // Shuffle questions
+        questionsShuffled = shuffleArray(quizQuestions);
+        
+        // Shuffle options for each question and track correct answer position
+        questionsShuffled = questionsShuffled.map(q => {
+            const optionsWithIndex = q.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: idx === q.correctAnswer
+            }));
+            
+            const shuffledOptions = shuffleArray(optionsWithIndex);
+            const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+            
+            return {
+                ...q,
+                options: shuffledOptions.map(opt => opt.text),
+                correctAnswer: newCorrectIndex
+            };
+        });
+        
+        currentQuestion = 0;
+        userAnswers = new Array(15).fill(null);
+        score = 0;
+        
+        renderQuestion(0);
+    }
+
+    function renderQuestion(index) {
+        const question = questionsShuffled[index];
+        const isAnswered = userAnswers[index] !== null;
+        
+        const questionHTML = `
+            <div class="question-container active">
+                <div class="question-number">Question ${index + 1} of 15</div>
+                <div class="question-text">${question.question}</div>
+                
+                <div class="options-container">
+                    ${question.options.map((option, optIndex) => {
+                        let optionClass = 'option';
+                        if (isAnswered) {
+                            if (optIndex === userAnswers[index]) {
+                                optionClass += ' selected';
+                            }
+                            if (optIndex === question.correctAnswer) {
+                                optionClass += ' correct';
+                            }
+                            if (optIndex === userAnswers[index] && optIndex !== question.correctAnswer) {
+                                optionClass += ' incorrect';
+                            }
+                        }
+                        return `<div class="${optionClass}" onclick="selectOption(${optIndex})" data-option="${optIndex}">${option}</div>`;
+                    }).join('')}
+                </div>
+                
+                <button class="reveal-answer-btn" id="revealBtn" onclick="revealAnswer()" ${isAnswered ? '' : 'disabled'}>
+                    ${isAnswered ? 'Show Explanation' : 'Select an answer first'}
+                </button>
+                
+                <div class="answer-explanation ${isAnswered ? 'show' : ''}" id="explanation">
+                    <div class="correct-answer-text">
+                        ✓ Correct Answer: ${question.options[question.correctAnswer]}
+                    </div>
+                    <div class="explanation-text">${question.explanation}</div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('quizContent').innerHTML = questionHTML;
+        document.getElementById('questionCounter').textContent = `${index + 1} / 15`;
+        
+        const progress = ((index + 1) / 15) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+        
+        document.getElementById('prevBtn').disabled = index === 0;
+        document.getElementById('nextBtn').textContent = index === 14 ? 'Finish Quiz' : 'Next →';
+        
+        window.scrollTo(0, 0);
+    }
+
+    function selectOption(optionIndex) {
+        if (userAnswers[currentQuestion] !== null) return; // Already answered
+        
+        userAnswers[currentQuestion] = optionIndex;
+        
+        const question = questionsShuffled[currentQuestion];
+        if (optionIndex === question.correctAnswer) {
+            score++;
+        }
+        
+        // Update UI
+        const options = document.querySelectorAll('.option');
+        options.forEach((opt, idx) => {
+            if (idx === optionIndex) {
+                opt.classList.add('selected');
+            }
+            if (idx === question.correctAnswer) {
+                opt.classList.add('correct');
+            }
+            if (idx === optionIndex && idx !== question.correctAnswer) {
+                opt.classList.add('incorrect');
+            }
+            opt.style.cursor = 'default';
+        });
+        
+        document.getElementById('revealBtn').disabled = false;
+        document.getElementById('revealBtn').textContent = 'Show Explanation';
+        document.getElementById('explanation').classList.add('show');
+    }
+
+    function revealAnswer() {
+        document.getElementById('explanation').classList.add('show');
+    }
+
+    function changeQuestion(direction) {
+        if (direction === 1 && currentQuestion === 14) {
+            // Finish quiz
+            showResults();
+            return;
+        }
+        
+        currentQuestion += direction;
+        if (currentQuestion < 0) currentQuestion = 0;
+        if (currentQuestion >= 15) currentQuestion = 14;
+        
+        renderQuestion(currentQuestion);
+    }
+
+    function showResults() {
+        document.getElementById('quizContent').style.display = 'none';
+        document.getElementById('navigation').style.display = 'none';
+        
+        const quizComplete = document.getElementById('quizComplete');
+        quizComplete.classList.add('show');
+        
+        document.getElementById('scoreDisplay').textContent = `${score} / 15`;
+        
+        let message = '';
+        const percentage = (score / 15) * 100;
+        if (percentage >= 90) message = 'Outstanding! You have an excellent grasp of developmental psychology! 🌟';
+        else if (percentage >= 75) message = 'Great work! You understand the material very well! 🎯';
+        else if (percentage >= 60) message = 'Good job! You have a solid understanding! 👍';
+        else message = 'Keep studying! Review the slides and try again! 📚';
+        
+        quizComplete.querySelector('p').textContent = message;
+    }
+
+    function restartQuiz() {
+        document.getElementById('quizContent').style.display = 'block';
+        document.getElementById('navigation').style.display = 'flex';
+        document.getElementById('quizComplete').classList.remove('show');
+        
+        initializeQuiz();
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight') changeQuestion(1);
+        if (event.key === 'ArrowLeft') changeQuestion(-1);
+        if (event.key >= '1' && event.key <= '4') {
+            const optIndex = parseInt(event.key) - 1;
+            if (optIndex < questionsShuffled[currentQuestion].options.length) {
+                selectOption(optIndex);
+            }
+        }
+    });
+
+    // Initialize quiz on page load
+    initializeQuiz();
+</script>
+```
+
+</body>
+</html>
